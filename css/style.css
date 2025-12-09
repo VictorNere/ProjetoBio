@@ -1,0 +1,388 @@
+:root {
+    /* --- Paleta de Cores --- */
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-hover: #38bdf8;
+    
+    /* --- Cores das Redes --- */
+    --whatsapp-color: #25D366;
+    --github-color: #ffffff;
+    --linkedin-color: #0077b5;
+    --instagram-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --project-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    
+    --transition-speed: 0.3s;
+}
+
+/* --- Reset e Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Fundo Animado --- */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #162032);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Botão do Game (Controle) --- */
+.game-trigger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 100; /* Alto, mas não cobre a tela toda */
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-trigger:hover {
+    color: var(--accent-hover);
+    background: rgba(56, 189, 248, 0.1);
+    transform: scale(1.1) rotate(-10deg);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+/* --- Container Principal --- */
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    z-index: 1;
+}
+
+/* --- Perfil --- */
+.profile-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeInDown 0.8s ease forwards;
+}
+
+.avatar-container {
+    padding: 4px;
+    background: linear-gradient(45deg, var(--accent-hover), #2563eb);
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.avatar-container:hover { transform: scale(1.05); }
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg-color);
+    display: block;
+}
+
+h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.5px; }
+p { color: var(--text-secondary); font-size: 0.95rem; }
+
+/* --- Links (Cards) --- */
+.links-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+    animation-delay: calc(0.1s * var(--i));
+}
+
+.link-card:hover {
+    transform: scale(1.02) translateY(-3px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.icon-wrapper {
+    font-size: 1.5rem;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    transition: transform var(--transition-speed);
+}
+.link-card:hover .icon-wrapper { transform: scale(1.1) rotate(5deg); }
+
+.share-icon {
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all var(--transition-speed);
+}
+.link-card:hover .share-icon { opacity: 0.5; transform: translateX(0); }
+
+/* Cores Hover */
+.link-card.whatsapp:hover { background-color: rgba(37, 211, 102, 0.15); color: var(--whatsapp-color); border-color: var(--whatsapp-color); }
+.link-card.github:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--github-color); border-color: rgba(255, 255, 255, 0.5); }
+.link-card.linkedin:hover { background-color: rgba(0, 119, 181, 0.15); color: var(--linkedin-color); border-color: var(--linkedin-color); }
+.link-card.instagram:hover { background: linear-gradient(to right, rgba(240, 148, 51, 0.1), rgba(188, 24, 136, 0.1)); border-color: #cc2366; }
+.link-card.instagram:hover span { 
+    background: var(--instagram-gradient); 
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+/* Card Projetos */
+.link-card.projects { border: 1px solid rgba(56, 189, 248, 0.3); background-color: rgba(56, 189, 248, 0.05); }
+.link-card.projects:hover { background-color: rgba(56, 189, 248, 0.15); box-shadow: 0 10px 25px -10px rgba(56, 189, 248, 0.4); border-color: var(--accent-hover); color: var(--accent-hover); }
+
+/* --- Página de Projetos (Grid) --- */
+.projects-header { 
+    width: 100%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin-bottom: 0.5rem; 
+    opacity: 0; 
+    animation: fadeInDown 0.8s ease forwards; 
+}
+.projects-header h2 { font-size: 1.2rem; font-weight: 600; }
+
+.back-button { 
+    color: var(--text-secondary); 
+    text-decoration: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 0.5rem; 
+    transition: all 0.3s ease; 
+    font-size: 0.9rem; 
+    font-weight: 500; 
+    padding: 0.5rem 0.8rem; 
+    border-radius: 8px; 
+    background-color: rgba(255,255,255,0.02); 
+    border: 1px solid transparent; 
+}
+.back-button:hover { 
+    color: var(--accent-hover); 
+    background-color: rgba(56, 189, 248, 0.1); 
+    border-color: rgba(56, 189, 248, 0.3); 
+    transform: translateX(-3px); 
+}
+
+.projects-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1rem; 
+    width: 100%; 
+}
+
+.project-card { 
+    display: flex; 
+    flex-direction: column; 
+    background-color: var(--card-bg); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    text-decoration: none; 
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+    opacity: 0; 
+    animation: fadeInUp 0.6s ease forwards; 
+    animation-delay: calc(0.1s * var(--i)); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+}
+
+.project-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6); 
+    border-color: rgba(255, 255, 255, 0.25); 
+}
+
+.project-thumb { 
+    height: 110px; 
+    background: var(--project-gradient); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 2.5rem; 
+    color: rgba(255, 255, 255, 0.9); 
+    transition: transform 0.3s ease; 
+}
+.project-card:hover .project-thumb i { transform: scale(1.1) rotate(-5deg); transition: transform 0.3s ease; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.project-info { 
+    padding: 1rem; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.4rem; 
+    background: linear-gradient(to bottom, rgba(30, 41, 59, 0.4), transparent); 
+}
+.project-info h3 { color: var(--text-primary); font-size: 1rem; font-weight: 600; letter-spacing: 0.3px; }
+
+.view-project { 
+    color: var(--accent-hover); 
+    font-size: 0.8rem; 
+    font-weight: 500; 
+    display: flex; 
+    align-items: center; 
+    gap: 0.4rem; 
+    opacity: 0.8; 
+    transition: opacity 0.3s ease; 
+}
+.project-card:hover .view-project { opacity: 1; }
+
+footer { margin-top: 1rem; color: var(--text-secondary); font-size: 0.8rem; opacity: 0; animation: fadeInUp 0.6s ease forwards 0.7s; }
+
+/* --- Modal e Game (CORREÇÃO DO BUG) --- */
+.modal-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(15, 23, 42, 0.95); 
+    backdrop-filter: blur(5px); 
+    z-index: 999; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    
+    /* AQUI ESTÁ A CORREÇÃO: */
+    opacity: 0; 
+    visibility: hidden; /* Isso garante que o elemento suma da frente do mouse */
+    transition: opacity 0.3s ease, visibility 0.3s ease; 
+}
+
+.modal-overlay.open { 
+    opacity: 1; 
+    visibility: visible; /* Torna visível e clicável apenas quando aberto */
+    pointer-events: all; 
+}
+
+.game-container { 
+    width: 90%; max-width: 400px; background: #1e293b; 
+    border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); 
+    overflow: hidden; display: flex; flex-direction: column; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: scale(0.9); transition: transform 0.3s ease; 
+}
+.modal-overlay.open .game-container { transform: scale(1); }
+
+.game-header { 
+    padding: 1rem; display: flex; justify-content: space-between; align-items: center; 
+    background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.05); 
+}
+.game-stats { display: flex; gap: 1rem; font-weight: bold; font-family: 'Courier New', monospace; }
+.game-stats i { color: var(--accent-hover); margin-right: 5px; }
+
+#close-game-btn { background: none; border: none; color: #ef4444; font-size: 1.5rem; cursor: pointer; transition: transform 0.2s; }
+#close-game-btn:hover { transform: scale(1.2); }
+
+.game-area { width: 100%; height: 400px; position: relative; background: #0f172a; overflow: hidden; cursor: crosshair; }
+
+.game-overlay { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(15, 23, 42, 0.9); display: flex; flex-direction: column; 
+    align-items: center; justify-content: center; gap: 1rem; z-index: 10; 
+    opacity: 0; pointer-events: none; transition: opacity 0.3s; 
+}
+.game-overlay.active { opacity: 1; pointer-events: all; }
+.game-overlay i { font-size: 3rem; color: var(--accent-hover); margin-bottom: 0.5rem; }
+.game-overlay h2 { font-size: 2rem; font-weight: 800; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.game-overlay button { background: var(--accent-hover); border: none; padding: 0.8rem 2rem; border-radius: 50px; color: #0f172a; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.game-overlay button:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+
+.computer-item { position: absolute; font-size: 2rem; cursor: pointer; transition: transform 0.1s; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.computer-item:active { transform: scale(0.9); }
+
+.pc-simple { color: #64748b; font-size: 2rem; }
+.pc-medium { color: #3b82f6; font-size: 2.2rem; filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5)); }
+.pc-gamer { font-size: 2.5rem; animation: popIn 0.3s, gamerRGB 1s infinite linear; }
+
+@keyframes gamerRGB { 
+    0% { color: #ef4444; filter: drop-shadow(0 0 5px #ef4444); } 
+    33% { color: #22c55e; filter: drop-shadow(0 0 5px #22c55e); } 
+    66% { color: #3b82f6; filter: drop-shadow(0 0 5px #3b82f6); } 
+    100% { color: #ef4444; filter: drop-shadow(0 0 5px #ef4444); } 
+}
+
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes fadeUpFloat { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-30px); } }
+
+.score-popup { 
+    position: absolute; color: #fff; font-weight: bold; pointer-events: none; 
+    animation: fadeUpFloat 0.8s forwards; font-family: monospace; z-index: 5; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); 
+}
+
+/* Responsividade */
+@media (max-width: 380px) { 
+    .container { padding: 1.5rem 1rem; } 
+    .avatar { width: 100px; height: 100px; } 
+    h1 { font-size: 1.25rem; } 
+    .projects-grid { grid-template-columns: 1fr; } 
+}
+
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }

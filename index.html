@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Gustavo Santin | Links</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <button id="open-game-btn" class="game-trigger">
+        <i class="fa-solid fa-gamepad"></i>
+    </button>
+    
+    <main class="container">
+        <div class="profile-section">
+            <div class="avatar-container">
+                <img src="https://github.com/VictorNere.png" alt="Victor Gustavo Santin" class="avatar">
+            </div>
+            <h1>Victor Gustavo Santin</h1>
+            <p>Suporte TI | Reparos | Upgrades</p>
+        </div>
+
+        <div class="links-section">
+            <a href="https://wa.me/5554981661623" target="_blank" class="link-card whatsapp" style="--i:1;">
+                <div class="icon-wrapper">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <span>WhatsApp</span>
+                <div class="share-icon">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+            <a href="https://github.com/VictorNere" target="_blank" class="link-card github" style="--i:2;">
+                <div class="icon-wrapper">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <span>GitHub</span>
+                <div class="share-icon">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/victorgustavosantin/" target="_blank" class="link-card linkedin" style="--i:3;">
+                <div class="icon-wrapper">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <span>LinkedIn</span>
+                <div class="share-icon">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/victornere.dev/" target="_blank" class="link-card instagram" style="--i:4;">
+                <div class="icon-wrapper">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <span>Instagram</span>
+                <div class="share-icon">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+            <a href="projetos.html" class="link-card projects" style="--i:5;">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <span>Meus Projetos</span>
+                <div class="share-icon">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; <span id="year"></span> VGS Informática</p>
+        </footer>
+    </main>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="game-stats">
+                    <span><i class="fa-solid fa-clock"></i> <span id="time-display">30</span>s</span>
+                    <span><i class="fa-solid fa-trophy"></i> <span id="score-display">0</span></span>
+                </div>
+                <button id="close-game-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div id="game-area" class="game-area">
+                <div id="start-screen" class="game-overlay active">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h2>TI RUSH</h2>
+                    <p>Conserte o máximo de PCs em 30s!</p>
+                    <button id="start-btn">Começar</button>
+                </div>
+                <div id="game-over-screen" class="game-overlay">
+                    <h2>Fim de Expediente!</h2>
+                    <p>Pontuação: <span id="final-score">0</span></p>
+                    <button id="restart-btn">Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
